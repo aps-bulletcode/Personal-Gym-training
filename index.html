@@ -127,11 +127,43 @@ input{font:inherit;color:var(--txt)}
 /* ---------- Datos de la rutina ---------- */
 const E=(id,n,s,r,q,tag,x)=>{const a=s.split('-').map(Number),b=r.split('-').map(Number),c=q.split('-').map(Number);return Object.assign({id,n,s:[a[0],a[a.length-1]],r:[b[0],b[b.length-1]],q:c[c.length-1],tag:tag||'',ds:s.replace('-','–')+'×'+r.replace('-','–')+' · RIR '+q.replace('-','–')},x||{})};
 const DAYS=[
-{id:'up',n:'Upper',ex:[E('u1','Press Francés','3','8-10','0-1','Biserie A1'),E('u2','Curl Barra W (de pie)','3','8-10','0-1','Biserie A2'),E('u8','Pec Deck','2-3','6-8','1-2','Pesado'),E('u7','Jalón agarre estrecho','3','6-8','1-2','Pesado'),E('u5','Remo Gironda agarre prono (45°)','2-3','8-10','1','Espalda alta'),E('u6','Laterales con mancuerna','3','10-12','0-1'),E('u9','Extensión tríceps polea (cabeza lateral)','2','8-10','0-1')]},
-{id:'lo',n:'Lower',ex:[E('l1','Extensión de cuádriceps','3','10-12','0-1'),E('l2','Hack Squat','2-3','6-8','1-2','Pesado'),E('l6','Hip Thrust','2-3','8-10','0-1'),E('l4','Aductores en máquina','3','10-12','0-1'),E('l5','Crunch abdominal en máquina','3','10-12','0-1')]},
-{id:'pu',n:'Push',ex:[E('p1','Press Inclinado mancuernas','2-3','6-8','1-2','Pesado'),E('p2','Fondos con lastre','2-3','6-8','1-2','Pesado'),E('p3','Pecho Aislamiento','2','10-12','0-1','',{v:['Polea baja arriba']}),E('p4','Laterales unilaterales en polea','3','10-12','0-1','Hombro'),E('p5','Ext. horizontal en polea','3','10-12','0-1','Tríceps'),E('p6','Ext. unilateral en polea','2','10-12','0-1','Cabeza lateral tríceps')]},
-{id:'pl',n:'Pull',ex:[E('q7','Jalón al Pecho','3','6-8','1-2','Pesado'),E('q2','Remo en máquina agarre prono (45°)','2-3','6-8','1-2','',{v:['Máquina prono 45°','Remo barra libre']}),E('q3','Pull-over unilateral','2','10-12','0-1'),E('q4','Posterior en polea','2','10-12','0-1'),E('q5','Curl Bayesiano en banco','3','8-10','0-1'),E('q8','Curl Martillo en polea','2','8-10','0-1')]},
-{id:'lg',n:'Legs',ex:[E('g7','Peso Muerto en Multipower','3','6-8','1-2','Pesado'),E('g2','Patrón de Sentadilla','2','8-10','1-2','',{v:['Prensa','Sentadilla Multipower']}),E('g3','Curl femoral','2','8-10','0-1'),E('g4','Extensión de cuádriceps','2-3','10-12','0-1'),E('g5','Gemelo en prensa','3','10-12','0-1','Biserie B1'),E('g6','Core con carga','3','10-12','0-1','Biserie B2')]}
+{id:'up',n:'Upper',ex:[
+  E('u1','Press Francés','3','8-10','0-1','Biserie A1'),
+  E('u2','Curl Barra W (de pie)','3','8-10','0-1','Biserie A2'),
+  E('u8','Pec Deck','2-3','6-8','1-2','Pesado'),
+  E('u7','Jalón agarre estrecho','3','6-8','1-2','Pesado'),
+  E('u5','Remo Gironda agarre prono (45°)','2-3','8-10','1','Espalda alta'),
+  E('u6','Laterales con mancuerna','3','10-12','0-1')
+]},
+{id:'lo',n:'Lower',ex:[
+  E('l1','Extensión de cuádriceps','3','10-12','0-1'),
+  E('l2','Hack Squat','2-3','6-8','1-2','Pesado'),
+  E('l6','Hip Thrust','2-3','8-10','0-1'),
+  E('l4','Aductores en máquina','3','10-12','0-1'),
+  E('l5','Crunch abdominal en máquina','3','10-12','0-1')
+]},
+{id:'pu',n:'Push',ex:[
+  E('p1','Press Inclinado mancuernas','2-3','6-8','1-2','Pesado'),
+  E('p2','Fondos con lastre','2-3','6-8','1-2','Pesado'),
+  E('p3','Pecho Aislamiento','2','10-12','0-1','',{v:['Polea baja arriba']}),
+  E('p4','Laterales unilaterales en polea','3','10-12','0-1','Hombro'),
+  E('p5','Ext. horizontal en polea','3','10-12','0-1','Tríceps')
+]},
+{id:'pl',n:'Pull',ex:[
+  E('q7','Jalón al Pecho','3','6-8','1-2','Pesado'),
+  E('q2','Remo en máquina agarre prono (45°)','2-3','6-8','1-2','',{v:['Máquina prono 45°','Remo barra libre']}),
+  E('q3','Pull-over unilateral','2','10-12','0-1'),
+  E('q4','Posterior en polea','2','10-12','0-1'),
+  E('q5','Curl Bayesiano en Polea','3','8-10','0-1'),
+  E('q8','Curl Martillo con mancuerna','2','8-10','0-1')
+]},
+{id:'lg',n:'Legs',ex:[
+  E('g7','Peso Muerto en Multipower','3','6-8','1-2','Pesado'),
+  E('g2','Patrón de Sentadilla','2','8-10','1-2','',{v:['Prensa','Sentadilla Multipower']}),
+  E('g3','Curl femoral','2','8-10','0-1'),
+  E('g5','Gemelo en prensa','3','10-12','0-1','Biserie B1'),
+  E('g6','Core con carga','3','10-12','0-1','Biserie B2')
+]}
 ];
 const EX={};DAYS.forEach(d=>d.ex.forEach(e=>EX[e.id]=e));
 /* Migración: ids sustituidos -> ids nuevos (el histórico de los ejercicios retirados se conserva en logs, sin mezclarse con los nuevos) */
